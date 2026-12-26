@@ -1,8 +1,6 @@
 # CRM Pipeline Proof
 
-**Honest demo label:** This is a proof-of-work demo built with fake sample data (`example.com`).
-It is not client work, it does not use a real HubSpot account, and it contains no secrets or client data.
-No real messages are sent. Every draft starts as `pending_approval` and a simulated send refuses unapproved drafts.
+**Honest demo label:** The code demo is a proof-of-work demo built with fake sample data (`example.com`) and sends no real messages. Separately, a real free HubSpot CRM account was configured for practice/proof with clearly fake sample records (see "Live HubSpot free practice setup" below). It is not client work, and it contains no secrets, client data, or client results. Every draft in the code demo starts as `pending_approval` and a simulated send refuses unapproved drafts.
 
 ## What it proves
 
@@ -31,9 +29,17 @@ No real messages are sent. Every draft starts as `pending_approval` and a simula
 | `logs` | Activity timeline / workflow history | Audit trail of what automation did and why |
 | Duplicate check | Duplicate management / dedupe by email and domain | First record kept, later duplicates flagged |
 
-Production replacement points: real HubSpot (or another CRM) owned by the client, API/webhook sync with
-client-owned credentials stored in a secret manager (never in code or GitHub), consent and opt-out handling,
-real email/WhatsApp sender, retries and rate limits, privacy review, and staff training.
+Production replacement points: real HubSpot (or another CRM) owned by the client, API/webhook sync with client-owned credentials stored in a secret manager (never in code or GitHub), consent and opt-out handling, a real email/WhatsApp sender, retries and rate limits, privacy review, and staff training.
+
+## Live HubSpot free practice setup
+
+On 26 December 2026, a real free HubSpot CRM account for Gentleman's Global was configured for practice and proof of work.
+
+- Client Acquisition pipeline: New Lead, Contacted, Discovery, Proposal Sent, Negotiation, Closed Won, Closed Lost.
+- Clearly fake SAMPLE clinic and hotel companies, contacts and deals were created with example.com emails.
+- The sample clinic deal sits in Proposal Sent with a two-day follow-up task and a human-approval note. The sample hotel deal sits in Discovery.
+- Free-plan finding: custom Workflows are locked and require Professional, so no HubSpot workflow automation was created or activated and nothing was sent.
+- This is practice proof of CRM setup, pipeline design, sample record structure and follow-up discipline. It is not client work and does not claim client results.
 
 ## Architecture
 
@@ -55,33 +61,24 @@ stage rules (proposal 2-day follow-up, welcome, negotiation draft)
 ## Run it
 
 ```bash
-cd ~/workspace/crm-pipeline-proof
-python3 crm_pipeline.py sample-crm.json --today 2026-12-24 --log logs/events.log
+python crm_pipeline.py --input sample-crm.json --today 2026-12-23 --output-dir out
+python -m unittest discover -s tests -v
 ```
 
-Expected with the sample data on 2026-12-24:
-
-- `deal-001` proposal sent 2026-12-22, no reply: follow-up task + draft created.
-- `deal-002` proposal sent 2026-12-23: not due yet, nothing created.
-- `task-001` due 2026-12-21: overdue by 3 days.
-- Duplicate contact, company, and deal are skipped and logged.
-
-## Test it
-
-```bash
-python3 -m unittest discover -s tests -v
-```
+Outputs are written to `out/` as JSON/JSONL files. The committed sample input uses only fake `example.com` data, and no real messages are sent.
 
 ## Limitations
 
-Demo only: no persistence/database, no authentication, no real HubSpot sync, no real sending,
-no payment processing. Amounts are sample numbers, not prices or results.
-Production needs client-owned accounts, consent, privacy review, and human approval kept
-for sensitive messages.
+- The code demo has no HubSpot API sync and no real sending; it is a local, offline model of the pipeline logic. The live free HubSpot practice account is separate from the code demo and contains clearly fake sample records only.
+- Drafts are template text, not AI-generated copy.
+- No user interface; outputs are files for review.
+- Sample data is illustrative, not a real pipeline.
 
 ## Related proof
 
-- Clinic API proof: https://github.com/afuhofon/clinic-api-proof
-- n8n clinic proof: https://github.com/afuhofon/clinic-n8n-proof
-- Lead follow-up proof: https://github.com/afuhofon/lead-followup-proof
-- Live business demo: https://gentlemans-global.pages.dev/demo
+- [Lead Follow-Up Proof](https://github.com/afuhofon/lead-followup-proof)
+- [Clinic API Proof](https://github.com/afuhofon/clinic-api-proof)
+- [Clinic n8n Proof](https://github.com/afuhofon/clinic-n8n-proof)
+- [Guarded Agent Proof](https://github.com/afuhofon/guarded-agent-proof)
+- [Clinic MCP Proof](https://github.com/afuhofon/clinic-mcp-proof)
+- [Data Extraction Proof](https://github.com/afuhofon/data-extraction-proof)
